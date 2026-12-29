@@ -8,6 +8,7 @@ import {
   Vector2,
   Vector3
 } from 'three'
+import { toCreasedNormals } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 
 /** Distance from the center of the frame to the center of each lens */
 export const LENS_X = 1.2
@@ -28,6 +29,8 @@ const OUTLINE: [number, number][] = [
 
 const RIM = 0.08
 const SEGMENTS = 96
+/** Faces meeting at a smaller angle than this are shaded as one smooth surface */
+const CREASE_ANGLE = Math.PI / 3
 
 const toVectors = (points: [number, number, number][]) => points.map(point => new Vector3(...point))
 
@@ -62,7 +65,8 @@ export const createRimGeometry = ({ inner, outer }: ReturnType<typeof getLensCon
     bevelSize: 0.022,
     bevelSegments: 5
   })
-  return geometry.translate(0, 0, -0.04)
+  // Extruded geometries have one normal per face, which makes reflections look blocky
+  return toCreasedNormals(geometry, CREASE_ANGLE).translate(0, 0, -0.04)
 }
 
 export const createLensGeometry = (inner: Vector2[]) => new ShapeGeometry(new Shape(inner))

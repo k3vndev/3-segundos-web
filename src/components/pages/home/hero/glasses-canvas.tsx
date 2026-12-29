@@ -44,12 +44,27 @@ interface SceneProps {
 const Scene = ({ blurLayers }: SceneProps) => {
   const group = useRef<Group>(null)
   const lenses = useRef<(Mesh | null)[]>([])
+  /** Where the glasses should turn to, set by the mouse or by the scroll */
   const pointer = useRef({ x: 0, y: 0 })
   const invalidate = useThree(state => state.invalidate)
   const viewport = useThree(state => state.viewport)
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    // Touch screens have no hovering pointer, so the page scroll turns the glasses there
+    if (window.matchMedia('(pointer: coarse)').matches) {
+      const handleScroll = () => {
+        // The full turn happens while the glasses are still on screen
+        const progress = MathUtils.clamp(window.scrollY / (window.innerHeight * 0.5), 0, 1)
+        pointer.current.x = progress * 4
+        pointer.current.y = progress * 0.8
+        invalidate()
+      }
+      handleScroll()
+      window.addEventListener('scroll', handleScroll, { passive: true })
+      return () => window.removeEventListener('scroll', handleScroll)
+    }
 
     // Listen on the window: the canvas sits on top of the page and ignores the pointer
     const handleMove = (event: PointerEvent) => {

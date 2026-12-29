@@ -1,17 +1,7 @@
 import { HeroGlasses } from './hero-glasses'
 
 export const HeroSection = () => (
-  <section className='relative isolate flex flex-1 flex-col items-center overflow-hidden bg-radial-[at_50%_40%] from-white via-neutral-100 to-neutral-300 px-6 pb-14 text-center'>
-    {/* Black curves of the catalog cover */}
-    <div
-      aria-hidden
-      className='absolute -top-44 -left-40 -z-10 size-72 rounded-full border-44 border-black'
-    />
-    <div
-      aria-hidden
-      className='absolute -bottom-[62vw] -left-[48vw] -z-10 size-[80vw] rounded-full bg-black'
-    />
-
+  <section className='relative isolate flex min-h-[calc(100svh-5rem)] shrink-0 flex-col items-center overflow-hidden bg-radial-[at_50%_40%] from-white via-neutral-100 to-neutral-300 px-6 pb-14 text-center'>
     <div className='relative h-80 w-full sm:h-[clamp(22rem,62svh,40rem)] max-w-6xl'>
       <h1 className='flex flex-col items-center pt-[5svh] font-display'>
         <span className='text-[clamp(1.5rem,3.5vw,3rem)] font-medium text-neutral-700'>Encuentra tu</span>
