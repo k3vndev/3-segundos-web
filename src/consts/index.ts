@@ -1,2 +1,5 @@
+export * from './contact'
+export * from './face-shapes'
 export * from './fonts'
 export * from './icons'
+export * from './products'
