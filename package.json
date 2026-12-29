@@ -3,16 +3,22 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "concurrently -k -n next,icons -c cyan,magenta \"next dev\" \"pnpm run watch:icon-types\"",
     "build": "next build",
     "start": "next start",
     "lint": "biome check",
-    "format": "biome format --write"
+    "format": "biome format --write",
+    "generate:icon-types": "python py/generate_icons.py",
+    "watch:icon-types": "chokidar \"src/consts/icons.tsx\" -c \"pnpm run generate:icon-types\" --initial"
   },
   "dependencies": {
+    "chokidar-cli": "^3.0.0",
+    "clsx": "^2.1.1",
+    "concurrently": "^10.1.0",
     "next": "16.5.3",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
     "@biomejs/biome": "2.4.2",
