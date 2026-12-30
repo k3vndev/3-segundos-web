@@ -18,3 +18,28 @@ body {
   color: var(--foreground);
   font-family: var(--font-plus-jakarta), sans-serif;
 }
+
+/*
+ * Still image of the 3D glasses, placed where the model will be rendered. `--u` is the on-screen size of
+ * one model unit, computed as in glasses-canvas.tsx; the parent must be a size container. The images are
+ * captures of the model at rest, so they have to be taken again if its shape or pose change.
+ */
+@utility glasses-placeholder {
+  --u: min(100cqw / 5.9, 100cqh / 4.1);
+  position: absolute;
+  left: calc(50cqw - var(--u) * 2.2925);
+  top: calc(61cqh - var(--u) * 1.0168);
+  width: calc(var(--u) * 5.4005);
+  aspect-ratio: 1470 / 638;
+  background: url(/imgs/hero/glasses-wide.webp) center / contain no-repeat;
+
+  /* Same breakpoint as the narrow layout of the model */
+  @container (aspect-ratio < 7 / 5) {
+    --u: min(100cqw / 6.4, 100cqh / 4.1);
+    left: calc(47cqw - var(--u) * 2.3328);
+    top: calc(57cqh - var(--u) * 1.0256);
+    width: calc(var(--u) * 5.6171);
+    aspect-ratio: 574 / 232;
+    background-image: url(/imgs/hero/glasses-narrow.webp);
+  }
+}

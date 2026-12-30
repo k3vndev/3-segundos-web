@@ -39,9 +39,12 @@ const StudioEnvironment = () => {
 interface SceneProps {
   /** One element per lens, clipped to the lens outline to blur what is behind it */
   blurLayers: React.RefObject<(HTMLDivElement | null)[]>
+  /** Called once, when the glasses have been drawn for the first time */
+  onReady: () => void
 }
 
-const Scene = ({ blurLayers }: SceneProps) => {
+const Scene = ({ blurLayers, onReady }: SceneProps) => {
+  const isReady = useRef(false)
   const group = useRef<Group>(null)
   const lenses = useRef<(Mesh | null)[]>([])
   /** Where the glasses should turn to, set by the mouse or by the scroll */
@@ -76,8 +79,14 @@ const Scene = ({ blurLayers }: SceneProps) => {
     return () => window.removeEventListener('pointermove', handleMove)
   }, [invalidate])
 
-  useFrame(({ camera, size }, delta) => {
+  useFrame(({ camera, scene, size }, delta) => {
     if (!group.current) return
+
+    // The reflections are set up after mounting: wait for them, and for this frame to be painted
+    if (!isReady.current && scene.environment) {
+      isReady.current = true
+      requestAnimationFrame(onReady)
+    }
 
     const { rotation } = group.current
     const targetX = BASE_ROTATION.x + pointer.current.y * RANGE.x
@@ -133,7 +142,7 @@ const Scene = ({ blurLayers }: SceneProps) => {
   )
 }
 
-export const GlassesCanvas = ({ blurLayers }: SceneProps) => (
+export const GlassesCanvas = ({ blurLayers, onReady }: SceneProps) => (
   <Canvas
     frameloop='demand'
     dpr={[1, 2]}
@@ -143,6 +152,6 @@ export const GlassesCanvas = ({ blurLayers }: SceneProps) => (
   >
     <StudioEnvironment />
     <directionalLight position={[3, 4, 5]} intensity={1.2} />
-    <Scene blurLayers={blurLayers} />
+    <Scene blurLayers={blurLayers} onReady={onReady} />
   </Canvas>
 )
