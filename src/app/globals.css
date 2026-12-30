@@ -20,7 +20,7 @@ body {
 }
 
 /*
- * Still image of the 3D glasses, placed where the model will be rendered. `--u` is the on-screen size of
+ * Still image of the 3D glasses, used with reduced motion and placed where the model will be rendered. `--u` is the on-screen size of
  * one model unit, computed as in glasses-canvas.tsx; the parent must be a size container. The images are
  * captures of the model at rest, so they have to be taken again if its shape or pose change.
  */
