@@ -1,0 +1,66 @@
+/* ---------------------------------------------------------------------------------------------------------
+   Load / scroll fade-in (`animation-in`)
+   Use it through <AnimateIn> or add the classes by hand: `animation-in` (+ an optional `animation-enter-*`
+   direction).
+   AnimationsObserver (root layout) plays each element once it's in view: right away for what's on screen at
+   load, and on scroll for the rest. Only on the first visit to each route; later visits skip the animation.
+   Every value is a CSS variable with a default, so call sites only set what they change:
+   --animation-in-delay, --animation-in-duration, --animation-in-distance, --animation-in-offset,
+   --animation-in-scale, --animation-in-blur
+   --------------------------------------------------------------------------------------------------------- */
+
+/* Only a `from` keyframe on purpose: the implicit `to` is the element's own value, so the animation never
+   overrides the element's own styles, e.g. an `opacity-*` utility or a `hover:-translate-y-1`. */
+@keyframes animation-in {
+  from {
+    opacity: 0;
+    filter: blur(var(--animation-in-blur, 6px));
+    translate: var(--animation-in-offset, 0 var(--animation-in-distance, 2rem));
+    scale: var(--animation-in-scale, 1);
+  }
+}
+
+/* Starts paused so the element sits at the `from` keyframe (backwards fill) until AnimationsObserver plays it
+   (Web Animations API) on visibility. This avoids a flash of the unanimated element before the
+   IntersectionObserver callback fires.
+   `backwards`, never `both`/`forwards`: a filling animation keeps owning `translate`, `filter` and `opacity`
+   after it ends, and the browser doesn't run `transition`s on animated properties, so hover effects on these
+   elements would jump instead of easing. */
+@utility animation-in {
+  animation: animation-in var(--animation-in-duration, 800ms) cubic-bezier(0.22, 1, 0.36, 1) backwards paused;
+  animation-delay: var(--animation-in-delay, 0ms);
+}
+
+/* Directions (the default, with no class, enters from below) */
+@utility animation-enter-fade {
+  --animation-in-offset: 0 0;
+}
+
+@utility animation-enter-down {
+  --animation-in-offset: 0 calc(var(--animation-in-distance, 2rem) * -1);
+}
+
+@utility animation-enter-left {
+  --animation-in-offset: calc(var(--animation-in-distance, 2rem) * -1) 0;
+}
+
+@utility animation-enter-right {
+  --animation-in-offset: var(--animation-in-distance, 2rem) 0;
+}
+
+@utility animation-enter-zoom {
+  --animation-in-offset: 0 0;
+  --animation-in-scale: 0.94;
+}
+
+/* Route already visited: AnimationsObserver sets the attribute on <html> (never on the elements, which could
+   still be hydrating). Unlayered, so it wins over the `animation-in` utility */
+[data-route-visited] .animation-in {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animation-in {
+    animation: none;
+  }
+}

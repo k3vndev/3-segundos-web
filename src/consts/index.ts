@@ -1,3 +1,4 @@
+export * from './animations'
 export * from './contact'
 export * from './face-shapes'
 export * from './fonts'
