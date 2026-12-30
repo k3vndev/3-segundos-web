@@ -38,7 +38,7 @@ Run `pnpm lint` and `pnpm build` to verify changes. There is no test suite.
 
 ```
 src/
-  app/          Routes, root layout, globals.css (theme), animations.css
+  app/          Routes, root layout, globals.css (theme), animations.css (entry animations)
   components/   React components, re-exported from index.ts
   consts/       Constants: fonts.ts, icons.tsx (SVG source of truth)
   hooks/        Custom hooks, re-exported from index.ts
@@ -60,6 +60,22 @@ py/generate_icons.py  Icon map generator
 3. Use it as `<Icon name='kebab-case-name' />` from `@components`.
 
 Never edit `src/components/icons.tsx` by hand: it is generated. The generator treats every `export const` in `src/consts/icons.tsx` as an icon, so keep other exports out of that file.
+
+## Animations
+
+Entry animations on load or scroll, ported from the `1dosxtres` site.
+
+- Use `<AnimateIn>` from `@components`. Props: `as`, `variant` (`up` by default, `down`, `left`, `right`,
+  `fade`, `zoom`), `delay`, `duration`, `distance`, `index` (staggers list items) and `className`.
+- Where a wrapper would get in the way (buttons, grid items), put `animation-in` on the element itself, plus an
+  optional `animation-enter-*` and `ANIMATE_IN_DELAY_CLASSES[i]` from `@consts`, merged with `cn()`.
+- `AnimationsObserver`, in the root layout, plays each element once it is in view, only on the first visit to a
+  route.
+- The styles are in `src/app/animations.css`, which `globals.css` imports: its `@utility` rules only work
+  through that import.
+- With `prefers-reduced-motion` nothing animates. Any new animation must be turned off in that media block too.
+- Never animate an ancestor of the hero's glasses or of a `position: fixed` element: while it plays, its
+  `filter` and `translate` cut the lens blur off the page and move fixed children with it.
 
 ## Code style
 

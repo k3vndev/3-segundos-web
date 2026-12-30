@@ -13,6 +13,8 @@ const BASE_ROTATION = { x: 0.11, y: -0.48 }
 const RANGE = { x: 0.16, y: 0.34 }
 /** Width of the model, plus some air around it */
 const MODEL_WIDTH = 5.9
+/** How long the glasses take to grow into place when they appear, in seconds */
+const APPEAR_DURATION = 0.9
 
 /** Soft studio reflections, generated locally to avoid downloading an HDR */
 const StudioEnvironment = () => {
@@ -42,6 +44,9 @@ interface SceneProps {
 }
 
 const Scene = ({ blurLayers }: SceneProps) => {
+  const isReady = useRef(false)
+  /** Progress of the entrance animation, from 0 to 1 */
+  const appear = useRef(0)
   const group = useRef<Group>(null)
   const lenses = useRef<(Mesh | null)[]>([])
   /** Where the glasses should turn to, set by the mouse or by the scroll */
@@ -50,8 +55,6 @@ const Scene = ({ blurLayers }: SceneProps) => {
   const viewport = useThree(state => state.viewport)
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-
     // Touch screens have no hovering pointer, so the page scroll turns the glasses there
     if (window.matchMedia('(pointer: coarse)').matches) {
       const handleScroll = () => {
@@ -76,14 +79,30 @@ const Scene = ({ blurLayers }: SceneProps) => {
     return () => window.removeEventListener('pointermove', handleMove)
   }, [invalidate])
 
-  useFrame(({ camera, size }, delta) => {
+  // On narrow screens the glasses need more side room and sit closer to the headline
+  const isNarrow = viewport.width / viewport.height < 1.4
+  const modelWidth = isNarrow ? MODEL_WIDTH + 0.5 : MODEL_WIDTH
+  const baseScale = Math.min(viewport.width / modelWidth, viewport.height / 4.1)
+
+  useFrame(({ camera, scene, size }, delta) => {
     if (!group.current) return
+
+    // The reflections are set up after mounting: the entrance waits for them
+    if (scene.environment) isReady.current = true
 
     const { rotation } = group.current
     const targetX = BASE_ROTATION.x + pointer.current.y * RANGE.x
     const targetY = BASE_ROTATION.y + pointer.current.x * RANGE.y
     // `delta` is huge after an idle period, so it is capped to keep the motion smooth
     const step = Math.min(delta, 1 / 30)
+
+    // Grow from nothing, slowing down at the end
+    if (isReady.current && appear.current < 1) {
+      appear.current = Math.min(appear.current + step / APPEAR_DURATION, 1)
+      invalidate()
+    }
+    group.current.scale.setScalar(baseScale * (1 - (1 - appear.current) ** 3))
+
     rotation.x = MathUtils.damp(rotation.x, targetX, 5, step)
     rotation.y = MathUtils.damp(rotation.y, targetY, 5, step)
 
@@ -113,16 +132,11 @@ const Scene = ({ blurLayers }: SceneProps) => {
     })
   })
 
-  // On narrow screens the glasses need more side room and sit closer to the headline
-  const isNarrow = viewport.width / viewport.height < 1.4
-  const modelWidth = isNarrow ? MODEL_WIDTH + 0.5 : MODEL_WIDTH
-
   return (
     <group
       ref={group}
       rotation={[BASE_ROTATION.x, BASE_ROTATION.y, 0]}
       position={[isNarrow ? -viewport.width * 0.03 : 0, -viewport.height * (isNarrow ? 0.07 : 0.11), 0]}
-      scale={Math.min(viewport.width / modelWidth, viewport.height / 4.1)}
     >
       <GlassesModel
         onLens={(index, mesh) => {
