@@ -51,7 +51,12 @@ export const HeroGlasses = () => {
     <div className='pointer-events-none absolute inset-0' aria-hidden>
       {/* With reduced motion a still image replaces the 3D scene. CSS shows it before the code runs */}
       <div className='@container-size absolute inset-0 hidden motion-reduce:block'>
-        <div className='glasses-placeholder' />
+        <div className='glasses-placeholder'>
+          <div className='glasses-lens-left absolute inset-0 bg-white/10 backdrop-blur-[5px]' />
+          <div className='glasses-lens-right absolute inset-0 bg-white/10 backdrop-blur-[5px]' />
+          {/* Painted over the blur, so the frame itself stays sharp */}
+          <div className='glasses-still absolute inset-0' />
+        </div>
       </div>
       {hasWebGL && isStill === false && (
         <>
