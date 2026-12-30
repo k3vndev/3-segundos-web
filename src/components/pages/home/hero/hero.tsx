@@ -5,7 +5,7 @@ import { cn } from '@utils'
 import { HeroGlasses } from './hero-glasses'
 
 export const HeroSection = () => (
-  <section className='relative isolate flex min-h-[calc(100svh-5rem)] shrink-0 flex-col items-center overflow-hidden bg-radial-[at_50%_40%] from-white via-neutral-100 to-neutral-300 px-6 pb-14 text-center'>
+  <section className='relative isolate flex min-h-svh shrink-0 flex-col items-center overflow-hidden bg-radial-[at_50%_40%] from-white via-neutral-100 to-neutral-300 px-6 pt-20 pb-14 text-center'>
     <div className='relative h-80 w-full sm:h-[clamp(22rem,62svh,40rem)] max-w-6xl'>
       <h1 className='flex flex-col items-center pt-[5svh] font-display'>
         <AnimateIn
