@@ -1,5 +1,6 @@
 export * from './animate-in'
 export * from './animations-observer'
+export * from './grid-patch'
 export * from './guide-frame'
 export * from './header'
 export * from './icons'
