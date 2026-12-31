@@ -32,7 +32,7 @@ interface Props {
 export const GridPatch = ({ shape, className }: Props) => (
   <div
     className={cn(
-      'pointer-events-none absolute aspect-square bg-center opacity-15 [--cell:1.5rem] sm:[--cell:2rem]',
+      'pointer-events-none absolute aspect-square bg-center opacity-10 [--cell:1.5rem] sm:[--cell:2rem]',
       'bg-[linear-gradient(to_right,var(--color-neutral-600)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-neutral-600)_1px,transparent_1px)]',
       'bg-size-[var(--cell)_var(--cell)]',
       className

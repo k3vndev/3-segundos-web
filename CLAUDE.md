@@ -77,6 +77,16 @@ Entry animations on load or scroll, ported from the `1dosxtres` site.
 - Never animate an ancestor of the hero's glasses or of a `position: fixed` element: while it plays, its
   `filter` and `translate` cut the lens blur off the page and move fixed children with it.
 
+## Scrolling
+
+- `<SmoothScroll />`, in the root layout, smooths the mouse wheel with Lenis. Keep it subtle: no section
+  snapping or scroll hijacking, and leave touch scrolling native.
+  It only loads with a mouse or touchpad.
+- `#id` links glide to their target through `scroll-behavior` in `globals.css`. Don't enable Lenis'
+  `anchors` option: both would scroll at once.
+- Both are off with `prefers-reduced-motion`.
+- An element with its own scroll (a modal, a drawer) needs `data-lenis-prevent`.
+
 ## Code style
 
 - Formatting (Biome): 2 spaces, 110 columns, single quotes (JSX too), no semicolons, no trailing commas,

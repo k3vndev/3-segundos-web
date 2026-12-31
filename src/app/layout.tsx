@@ -1,4 +1,4 @@
-import { AnimationsObserver, Header } from '@components'
+import { AnimationsObserver, Header, SmoothScroll } from '@components'
 import { APP_FONTS_VARIABLES } from '@consts/fonts'
 import type { Metadata } from 'next'
 
@@ -16,12 +16,18 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang='es' className={`${APP_FONTS_VARIABLES} h-full antialiased`}>
+    <html
+      lang='es'
+      className={`${APP_FONTS_VARIABLES} h-full antialiased`}
+      // Lets Next turn the smooth scrolling off while it changes routes
+      data-scroll-behavior='smooth'
+    >
       <body className='min-h-full flex flex-col overflow-x-clip overflow-y-scroll'>
         <noscript>
           <style>{'.animation-in { animation: none !important; }'}</style>
         </noscript>
         <AnimationsObserver />
+        <SmoothScroll />
         <Header />
         <main className='flex flex-1 flex-col'>{children}</main>
       </body>
