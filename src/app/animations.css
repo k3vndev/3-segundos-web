@@ -59,7 +59,36 @@
   animation: none;
 }
 
+/* Scroll hint: a gentle endless nod downwards */
+@keyframes scroll-hint {
+  50% {
+    translate: 0 0.5rem;
+  }
+}
+
+@utility animation-scroll-hint {
+  animation: scroll-hint 1.6s ease-in-out infinite;
+}
+
+/* Grows from nothing after --animation-scale-in-delay, with a small overshoot */
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    scale: 0;
+  }
+}
+
+@utility animation-scale-in {
+  animation: scale-in 500ms cubic-bezier(0.34, 1.56, 0.64, 1) var(--animation-scale-in-delay, 0ms) backwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  /* Still waits for its delay, but then shows at once */
+  .animation-scale-in {
+    animation-duration: 1ms;
+  }
+
+  .animation-scroll-hint,
   .animation-in {
     animation: none;
   }

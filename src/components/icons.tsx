@@ -3,10 +3,12 @@
 import type { IconName } from '@types'
 import {
   Star,
+  ArrowDown,
 } from '@consts'
 
 export const iconsMap = {
   'star': Star,
+  'arrow-down': ArrowDown,
 }
 
 interface Props extends Omit<React.SVGProps<SVGSVGElement>, 'name'> {
