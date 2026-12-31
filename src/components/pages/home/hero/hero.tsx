@@ -1,4 +1,4 @@
-import { AnimateIn } from '@components'
+import { AnimateIn, GridPatch } from '@components'
 import { ANIMATE_IN_DELAY_CLASSES } from '@consts'
 import { cn } from '@utils'
 
@@ -7,6 +7,10 @@ import { ScrollHint } from './scroll-hint'
 
 export const HeroSection = () => (
   <section className='relative isolate flex min-h-svh shrink-0 flex-col items-center justify-center overflow-hidden bg-radial-[at_50%_40%] from-white via-neutral-100 to-neutral-300 px-6 pt-16 pb-16 text-center'>
+    <GridPatch shape='a' className='bottom-[24%] -left-6 -z-10 w-52 sm:left-[7%] sm:w-80' />
+    <GridPatch shape='b' className='bottom-[3%] left-[12%] -z-10 w-40 sm:left-[20%] sm:w-64' />
+    <GridPatch shape='c' className='-right-8 bottom-[9%] -z-10 w-72 sm:right-[7%] sm:w-[30rem]' />
+
     {/* The negative margin takes back the headline's own top padding, keeping it aligned with the glasses */}
     <div className='relative mt-[-5svh] h-80 w-full sm:h-[clamp(22rem,62svh,40rem)] max-w-6xl'>
       <h1 className='flex flex-col items-center pt-[5svh] font-display cursor-default'>
