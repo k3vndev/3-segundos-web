@@ -1,4 +1,5 @@
 export * from './animate-in'
 export * from './animations-observer'
+export * from './guide-frame'
 export * from './header'
 export * from './icons'

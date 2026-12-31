@@ -149,6 +149,7 @@ const Scene = ({ blurLayers }: SceneProps) => {
 
 export const GlassesCanvas = ({ blurLayers }: SceneProps) => (
   <Canvas
+    className='glasses-fade'
     frameloop='demand'
     dpr={[1, 2]}
     camera={{ position: [0, 0, 12], fov: 26 }}
